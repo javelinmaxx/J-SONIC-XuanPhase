@@ -1,5 +1,18 @@
 # Xuan Phase
 
+[Download Xuan Phase](https://github.com/javelinmaxx/J-SONIC-XuanPhase/releases/latest) · [Suite](https://github.com/javelinmaxx/J-SONIC-Processor-Suite) · [Build guide](https://github.com/javelinmaxx/J-SONIC-Processor-Suite/blob/master/docs/BUILDING.md)
+
+Build this project in the suite at `projects/XuanPhase`. The parent checkout provides
+JUCE, shared DSP and UI components, and plugin versions. Run build commands from
+the suite root.
+
+```sh
+git clone --recurse-submodules --shallow-submodules --depth 1 https://github.com/javelinmaxx/J-SONIC-Processor-Suite.git
+cd J-SONIC-Processor-Suite
+cmake -S projects/XuanPhase -B build/XuanPhase -DCMAKE_BUILD_TYPE=Release
+cmake --build build/XuanPhase --config Release --target XuanPhase_VST3
+```
+
 Xuan Phase is J-SONIC's manual and transient-guided phase rotator. It offers
 independent low/high rotation, a smooth adjustable crossover, signed Auto Depth,
 Transient release, Stereo Link, and **25 ms correction lookahead** in a
@@ -192,7 +205,7 @@ On headless Linux, run CTest through `xvfb-run -a` to provide a display for JUCE
 macOS also provides `XuanPhase_AU`; `build-macos-all.sh` discovers this project
 automatically. Windows can build `XuanPhase_VST3` with Visual Studio 2022 using
 the same configure/build pattern and `--config Release`, or use the manual
-[All Plugins - Windows VST3 workflow](../../.github/workflows/all-plugins-windows.yml).
+[All Plugins - Windows VST3 workflow](https://github.com/javelinmaxx/J-SONIC-Processor-Suite/blob/master/.github/workflows/all-plugins-windows.yml).
 For plugin-only builds set `-DXUAN_PHASE_BUILD_TESTS=OFF`.
 
 Generate measurements and a native preview on Linux:
@@ -215,4 +228,4 @@ The editor capture uses the existing X11 window-atom helper from Zao Drive's
 tests so the preview exercises a real desktop window on a bare Xvfb display.
 
 [Hover hints](TOOLTIPS.md) cover every control. See the repository
-[build guide](../../docs/BUILDING.md) for dependencies and installation paths.
+[build guide](https://github.com/javelinmaxx/J-SONIC-Processor-Suite/blob/master/docs/BUILDING.md) for dependencies and installation paths.
