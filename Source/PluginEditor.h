@@ -1,4 +1,5 @@
 #pragma once
+#include "../../Shared/CollapsiblePanel.h"
 #include "../../Shared/PresetStrip.h"
 #include "../../Shared/EditorDimming.h"
 #include "../../Shared/PluginGpuRenderer.h"
@@ -15,6 +16,8 @@ public:
     void resized() override;
     void visibilityChanged() override;
 private:
+    CollapsiblePanel folding;
+    void paintContent (juce::Graphics&);
     pluginGpu::Renderer gpu;
     using juce::ComponentMovementWatcher::componentMovedOrResized;
     using juce::ComponentMovementWatcher::componentVisibilityChanged;

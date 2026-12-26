@@ -1,5 +1,4 @@
 #include "PluginEditor.h"
-#include "../../Shared/EditorScaling.h"
 #include "../../Shared/EditorTooltips.h"
 #include "../../Shared/PerceptualPanelPalette.h"
 using namespace stageStyle;
@@ -51,7 +50,11 @@ XuanPhaseEditor::XuanPhaseEditor (XuanPhaseProcessor& p) : AudioProcessorEditor 
             { return (value > 0 ? "+" : "") + juce::String (value, 1); };
         editorTooltips::setHint (slider, labels[i], hints[i]);
     }
-    editorScaling::enable (*this, designWidth, designHeight);
+    folding.enable (*this, p.parameters, designWidth, designHeight,
+    {
+        { "MANUAL ROTATION", {24,88,500,188}, 300, 12 },
+        { "TRANSIENT ALIGNMENT", {24,288,500,186}, 300, 12 }
+    }, {530,88,474,298});
     gpu.attach (*this);
     dimmer.attach (*this, p.parameters, &bypass, &meter, "deltaSolo");
 }
@@ -76,7 +79,7 @@ void XuanPhaseEditor::resized()
         const auto y = i < 3 ? 160 : 360;
         labels[i].setBounds (x, y-20, 110, 16); sliders[i].setBounds (x, y, 110, 98);
     }
-    const auto scale = editorScaling::transform (*this, designWidth, designHeight);
+    const auto scale = folding.scale();
     comparison.setBounds (24, 54, designWidth - 48, suitePresets::Strip::barHeight);
     comparison.setTransform (scale);
     titleHint.setTransform (scale);
@@ -84,10 +87,17 @@ void XuanPhaseEditor::resized()
     bypass.setTransform (scale); automatic.setTransform (scale);
     for (auto& s : sliders) s.setTransform (scale);
     for (auto& l : labels) l.setTransform (scale);
+    folding.layout();
 }
 void XuanPhaseEditor::paint (juce::Graphics& g)
 {
-    g.fillAll (background); g.saveState(); g.addTransform (editorScaling::transform (*this, designWidth, designHeight));
+    g.fillAll (background);
+    folding.paint (g, [&] { paintContent (g); });
+}
+
+void XuanPhaseEditor::paintContent (juce::Graphics& g)
+{
+    g.saveState();
     titleHint.drawHeading (g, secondary, foreground);
     const auto blackPanel = perceptualPanel::xuan;
     drawPanel (g, {24, 88, 500, 188}, blackPanel); drawPanel (g, {24, 288, 500, 186}, blackPanel);
